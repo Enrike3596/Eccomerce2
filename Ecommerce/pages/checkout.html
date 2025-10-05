@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechStore</title>
+    
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="../index.html">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>TechStore</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="catalog.html">Productos</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main checkout-main">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="../index.html">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="#" onclick="toggleCart()">Carrito</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Checkout</span>
+            </div>
+
+            <!-- Checkout Progress -->
+            <div class="checkout-progress">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Envío</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Pago</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmación</div>
+                </div>
+            </div>
+
+            <!-- Checkout Content -->
+            <div class="checkout-content">
+                <!-- Formularios -->
+                <div class="checkout-forms">
+                    <!-- Paso 1: Información de Envío -->
+                    <div class="checkout-step active" id="step-1">
+                        <div class="step-header">
+                            <h2>Información de Envío</h2>
+                            <p>Por favor, completa tus datos de envío</p>
+                        </div>
+
+                        <form class="shipping-form" id="shipping-form">
+                            <div class="form-section">
+                                <h3>Datos Personales</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">Nombre *</label>
+                                        <input type="text" id="firstName" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Apellido *</label>
+                                        <input type="text" id="lastName" name="lastName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone">Teléfono *</label>
+                                        <input type="tel" id="phone" name="phone" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Dirección de Envío</h3>
+                                <div class="form-group">
+                                    <label for="address">Dirección *</label>
+                                    <input type="text" id="address" name="address" placeholder="Calle y número" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city">Ciudad *</label>
+                                        <input type="text" id="city" name="city" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="state">Estado/Provincia *</label>
+                                        <select id="state" name="state" required>
+                                            <option value="">Seleccionar estado</option>
+                                            <option value="cdmx">Ciudad de México</option>
+                                            <option value="jalisco">Jalisco</option>
+                                            <option value="nuevo-leon">Nuevo León</option>
+                                            <option value="yucatan">Yucatán</option>
+                                            <option value="quintana-roo">Quintana Roo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="zipCode">Código Postal *</label>
+                                        <input type="text" id="zipCode" name="zipCode" pattern="[0-9]{5}" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="instructions">Instrucciones de entrega (opcional)</label>
+                                    <textarea id="instructions" name="instructions" rows="3" placeholder="Especificaciones adicionales para la entrega"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Método de Envío</h3>
+                                <div class="shipping-options">
+                                    <div class="shipping-option">
+                                        <input type="radio" id="standard" name="shipping" value="standard" checked>
+                                        <label for="standard">
+                                            <div class="option-header">
+                                                <span class="option-name">Envío Estándar</span>
+                                                <span class="option-price">Gratis</span>
+                                            </div>
+                                            <div class="option-desc">5-7 días hábiles</div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="shipping-option">
+                                        <input type="radio" id="express" name="shipping" value="express">
+                                        <label for="express">
+                                            <div class="option-header">
+                                                <span class="option-name">Envío Express</span>
+                                                <span class="option-price">$99.00</span>
+                                            </div>
+                                            <div class="option-desc">2-3 días hábiles</div>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="shipping-option">
+                                        <input type="radio" id="overnight" name="shipping" value="overnight">
+                                        <label for="overnight">
+                                            <div class="option-header">
+                                                <span class="option-name">Envío Urgente</span>
+                                                <span class="option-price">$199.00</span>
+                                            </div>
+                                            <div class="option-desc">1 día hábil</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    Continuar al Pago <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Paso 2: Información de Pago -->
+                    <div class="checkout-step" id="step-2">
+                        <div class="step-header">
+                            <h2>Información de Pago</h2>
+                            <p>Selecciona tu método de pago preferido</p>
+                        </div>
+
+                        <form class="payment-form" id="payment-form">
+                            <div class="payment-methods">
+                                <div class="payment-method">
+                                    <input type="radio" id="card" name="payment" value="card" checked>
+                                    <label for="card">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Tarjeta de Crédito/Débito</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-method">
+                                    <input type="radio" id="paypal" name="payment" value="paypal">
+                                    <label for="paypal">
+                                        <i class="fab fa-paypal"></i>
+                                        <span>PayPal</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-method">
+                                    <input type="radio" id="transfer" name="payment" value="transfer">
+                                    <label for="transfer">
+                                        <i class="fas fa-university"></i>
+                                        <span>Transferencia Bancaria</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Formulario de Tarjeta -->
+                            <div class="payment-details" id="card-details">
+                                <div class="form-section">
+                                    <h3>Datos de la Tarjeta</h3>
+                                    <div class="form-group">
+                                        <label for="cardNumber">Número de Tarjeta *</label>
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                        <div class="card-icons">
+                                            <i class="fab fa-cc-visa"></i>
+                                            <i class="fab fa-cc-mastercard"></i>
+                                            <i class="fab fa-cc-amex"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="cardName">Nombre en la Tarjeta *</label>
+                                            <input type="text" id="cardName" name="cardName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="expiry">Vencimiento *</label>
+                                            <input type="text" id="expiry" name="expiry" placeholder="MM/AA" maxlength="5" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cvv">CVV *</label>
+                                            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h3>Dirección de Facturación</h3>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="sameAsShipping" checked>
+                                            <span class="checkmark"></span>
+                                            Usar la misma dirección de envío
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="billing-address" id="billing-address" style="display: none;">
+                                        <div class="form-group">
+                                            <label for="billingAddress">Dirección de Facturación *</label>
+                                            <input type="text" id="billingAddress" name="billingAddress">
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="billingCity">Ciudad *</label>
+                                                <input type="text" id="billingCity" name="billingCity">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="billingState">Estado *</label>
+                                                <select id="billingState" name="billingState">
+                                                    <option value="">Seleccionar estado</option>
+                                                    <option value="cdmx">Ciudad de México</option>
+                                                    <option value="jalisco">Jalisco</option>
+                                                    <option value="nuevo-leon">Nuevo León</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="billingZip">Código Postal *</label>
+                                                <input type="text" id="billingZip" name="billingZip">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PayPal -->
+                            <div class="payment-details" id="paypal-details" style="display: none;">
+                                <div class="paypal-info">
+                                    <div class="paypal-logo">
+                                        <i class="fab fa-paypal"></i>
+                                        <span>PayPal</span>
+                                    </div>
+                                    <p>Serás redirigido a PayPal para completar tu pago de forma segura.</p>
+                                </div>
+                            </div>
+
+                            <!-- Transferencia -->
+                            <div class="payment-details" id="transfer-details" style="display: none;">
+                                <div class="transfer-info">
+                                    <h4>Datos para Transferencia</h4>
+                                    <div class="bank-details">
+                                        <p><strong>Banco:</strong> Banco Nacional</p>
+                                        <p><strong>Cuenta:</strong> 1234567890123456</p>
+                                        <p><strong>CLABE:</strong> 123456789012345678</p>
+                                        <p><strong>Beneficiario:</strong> TechStore S.A. de C.V.</p>
+                                    </div>
+                                    <div class="transfer-note">
+                                        <i class="fas fa-info-circle"></i>
+                                        <p>Una vez realizada la transferencia, envía el comprobante a: pagos@techstore.com</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                    <i class="fas fa-arrow-left"></i> Volver
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    Revisar Pedido <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Paso 3: Confirmación -->
+                    <div class="checkout-step" id="step-3">
+                        <div class="step-header">
+                            <h2>Confirmar Pedido</h2>
+                            <p>Revisa los detalles de tu pedido antes de finalizar</p>
+                        </div>
+
+                        <div class="order-confirmation">
+                            <!-- Resumen de envío -->
+                            <div class="confirmation-section">
+                                <h3>Información de Envío</h3>
+                                <div class="shipping-summary" id="shipping-summary">
+                                    <!-- Se llena dinámicamente -->
+                                </div>
+                                <button class="edit-btn" onclick="goToStep(1)">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                            </div>
+
+                            <!-- Resumen de pago -->
+                            <div class="confirmation-section">
+                                <h3>Método de Pago</h3>
+                                <div class="payment-summary" id="payment-summary">
+                                    <!-- Se llena dinámicamente -->
+                                </div>
+                                <button class="edit-btn" onclick="goToStep(2)">
+                                    <i class="fas fa-edit"></i> Editar
+                                </button>
+                            </div>
+
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-secondary" onclick="prevStep()">
+                                    <i class="fas fa-arrow-left"></i> Volver
+                                </button>
+                                <button type="button" class="btn btn-success btn-large" onclick="placeOrder()">
+                                    <i class="fas fa-check"></i> Finalizar Pedido
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen del Pedido -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3>Resumen del Pedido</h3>
+                        
+                        <div class="order-items" id="order-items">
+                            <!-- Se llena dinámicamente -->
+                        </div>
+                        
+                        <div class="summary-totals">
+                            <div class="total-line">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Envío:</span>
+                                <span id="shipping-cost">Gratis</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Impuestos:</span>
+                                <span id="taxes">$0.00</span>
+                            </div>
+                            <div class="total-line total">
+                                <span>Total:</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="promo-code">
+                            <input type="text" id="promoCode" placeholder="Código de descuento">
+                            <button type="button" onclick="applyPromo()">Aplicar</button>
+                        </div>
+
+                        <div class="security-badges">
+                            <div class="badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Pago Seguro</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-truck"></i>
+                                <span>Envío Garantizado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>TechStore</span>
+                    </div>
+                    <p>Tu tienda de confianza para productos tecnológicos de calidad.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="catalog.html">Productos</a></li>
+                        <li><a href="contact.html">Contacto</a></li>
+                        <li><a href="about.html">Nosotros</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="terms.html">Términos y Condiciones</a></li>
+                        <li><a href="privacy.html">Política de Privacidad</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Soporte</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay para carrito -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/cart.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

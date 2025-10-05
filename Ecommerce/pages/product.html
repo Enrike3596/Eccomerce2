@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartphone Premium Pro - EliteShop</title>
+    <meta name="description" content="El último smartphone con tecnología de punta, cámara de 108MP y 5G">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="top-left">
+                    <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                    <span><i class="fas fa-envelope"></i> info@eliteshop.com</span>
+                </div>
+                <div class="top-right">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <span class="language-selector">
+                        <i class="fas fa-globe"></i> ES
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <h1><a href="../index.html"><i class="fas fa-gem"></i> EliteShop</a></h1>
+                </div>
+                
+                <nav class="navigation">
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li class="dropdown">
+                            <a href="catalog.html">Productos <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" data-category="electronics">Electrónicos</a></li>
+                                <li><a href="#" data-category="fashion">Ropa & Moda</a></li>
+                                <li><a href="#" data-category="home">Hogar & Jardín</a></li>
+                                <li><a href="#" data-category="sports">Deportes</a></li>
+                                <li><a href="#" data-category="books">Libros</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Marcas</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar productos...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <a href="#" class="wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="badge">3</span>
+                        </a>
+                        <a href="#" class="cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-count">0</span>
+                        </a>
+                        <a href="#" class="user-account">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav>
+                <a href="../index.html">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="catalog.html">Productos</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="catalog.html?category=electronics">Electrónicos</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Smartphone Premium Pro</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Galería de imágenes -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../images/products/smartphone1.jpg" alt="Smartphone Premium Pro">
+                        <div class="image-badges">
+                            <span class="badge sale-badge">-22%</span>
+                            <span class="badge new-badge">Nuevo</span>
+                        </div>
+                        <button class="zoom-btn" title="Ampliar imagen">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="thumbnail-gallery">
+                        <div class="thumbnail active" data-image="../images/products/smartphone1.jpg">
+                            <img src="../images/products/smartphone1.jpg" alt="Vista frontal">
+                        </div>
+                        <div class="thumbnail" data-image="../images/products/smartphone2.jpg">
+                            <img src="../images/products/smartphone2.jpg" alt="Vista trasera">
+                        </div>
+                        <div class="thumbnail" data-image="../images/products/smartphone3.jpg">
+                            <img src="../images/products/smartphone3.jpg" alt="Vista lateral">
+                        </div>
+                        <div class="thumbnail" data-image="../images/products/smartphone4.jpg">
+                            <img src="../images/products/smartphone4.jpg" alt="Vista de la cámara">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información del producto -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <div class="brand-name">TechPro</div>
+                        <h1 class="product-title">Smartphone Premium Pro</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <span class="star filled"><i class="fas fa-star"></i></span>
+                                <span class="star filled"><i class="fas fa-star"></i></span>
+                                <span class="star filled"><i class="fas fa-star"></i></span>
+                                <span class="star filled"><i class="fas fa-star"></i></span>
+                                <span class="star half"><i class="fas fa-star-half-alt"></i></span>
+                            </div>
+                            <span class="rating-value">4.8</span>
+                            <a href="#reviews" class="reviews-link">(324 reseñas)</a>
+                        </div>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price">$699.99</span>
+                        <span class="original-price">$899.99</span>
+                        <span class="discount-percent">Ahorras $200 (22%)</span>
+                    </div>
+
+                    <div class="product-description">
+                        <p>El último smartphone con tecnología de punta que redefine la experiencia móvil. Con una cámara de 108MP, conectividad 5G ultrarrápida y un diseño premium que combina elegancia y funcionalidad.</p>
+                    </div>
+
+                    <!-- Características destacadas -->
+                    <div class="key-features">
+                        <h3>Características Principales</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Cámara principal de 108MP con IA</li>
+                            <li><i class="fas fa-check"></i> Conectividad 5G ultrarrápida</li>
+                            <li><i class="fas fa-check"></i> Pantalla AMOLED de 6.7" 120Hz</li>
+                            <li><i class="fas fa-check"></i> Almacenamiento de 128GB expandible</li>
+                            <li><i class="fas fa-check"></i> Batería de 4500mAh con carga rápida</li>
+                            <li><i class="fas fa-check"></i> Resistente al agua IP68</li>
+                        </ul>
+                    </div>
+
+                    <!-- Opciones del producto -->
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label>Color:</label>
+                            <div class="color-options">
+                                <div class="color-option active" data-color="black" style="background-color: #1a1a1a;" title="Negro"></div>
+                                <div class="color-option" data-color="silver" style="background-color: #c0c0c0;" title="Plateado"></div>
+                                <div class="color-option" data-color="gold" style="background-color: #ffd700;" title="Dorado"></div>
+                            </div>
+                            <span class="selected-option">Negro</span>
+                        </div>
+
+                        <div class="option-group">
+                            <label>Almacenamiento:</label>
+                            <div class="storage-options">
+                                <div class="storage-option active" data-storage="128gb" data-price="699.99">
+                                    <span class="capacity">128GB</span>
+                                    <span class="price">$699.99</span>
+                                </div>
+                                <div class="storage-option" data-storage="256gb" data-price="799.99">
+                                    <span class="capacity">256GB</span>
+                                    <span class="price">$799.99</span>
+                                </div>
+                                <div class="storage-option" data-storage="512gb" data-price="999.99">
+                                    <span class="capacity">512GB</span>
+                                    <span class="price">$999.99</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+                            <label>Cantidad:</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus" disabled>-</button>
+                                <input type="number" class="quantity-input" value="1" min="1" max="10">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stock y disponibilidad -->
+                    <div class="availability">
+                        <div class="stock-status in-stock">
+                            <i class="fas fa-check-circle"></i>
+                            <span>En stock (15 disponibles)</span>
+                        </div>
+                        <div class="shipping-info">
+                            <i class="fas fa-truck"></i>
+                            <span>Envío gratis • Entrega en 1-2 días hábiles</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="product-actions">
+                        <button class="btn btn-primary add-to-cart-main" data-product-id="1">
+                            <i class="fas fa-shopping-cart"></i>
+                            Agregar al Carrito
+                        </button>
+                        <button class="btn btn-outline buy-now">
+                            <i class="fas fa-bolt"></i>
+                            Comprar Ahora
+                        </button>
+                        <button class="btn btn-icon wishlist-toggle" data-product-id="1">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="btn btn-icon share-product">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="additional-info">
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <strong>Garantía extendida</strong>
+                                <span>2 años de garantía del fabricante</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <strong>Devolución fácil</strong>
+                                <span>30 días para cambios y devoluciones</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-medal"></i>
+                            <div>
+                                <strong>Producto premium</strong>
+                                <span>Calidad garantizada y certificada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-navigation">
+                <button class="tab-btn active" data-tab="description">Descripción</button>
+                <button class="tab-btn" data-tab="specifications">Especificaciones</button>
+                <button class="tab-btn" data-tab="reviews">Reseñas (324)</button>
+                <button class="tab-btn" data-tab="shipping">Envío y Devoluciones</button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-panel active" id="description">
+                    <h3>Descripción del Producto</h3>
+                    <p>El Smartphone Premium Pro representa la evolución de la tecnología móvil, diseñado para usuarios que exigen lo mejor en rendimiento, fotografía y conectividad. Su construcción premium combina materiales de alta calidad con un diseño ergonómico que se adapta perfectamente a tu estilo de vida.</p>
+                    
+                    <h4>Cámara Profesional</h4>
+                    <p>Equipado con un sistema de cámara triple que incluye una lente principal de 108MP, ultra gran angular de 12MP y telefoto de 8MP. La inteligencia artificial integrada optimiza automáticamente cada disparo, garantizando fotos espectaculares en cualquier condición de iluminación.</p>
+                    
+                    <h4>Rendimiento Excepcional</h4>
+                    <p>Powered by the latest Snapdragon processor and 8GB of RAM, this device handles multitasking, gaming, and productivity apps with ease. The advanced cooling system ensures optimal performance even during intensive use.</p>
+                </div>
+
+                <div class="tab-panel" id="specifications">
+                    <div class="specs-grid">
+                        <div class="spec-category">
+                            <h4>Display</h4>
+                            <ul>
+                                <li><span>Tamaño:</span> 6.7 pulgadas</li>
+                                <li><span>Tipo:</span> AMOLED</li>
+                                <li><span>Resolución:</span> 3200 x 1440</li>
+                                <li><span>Frecuencia:</span> 120Hz</li>
+                                <li><span>Brillo:</span> 1200 nits</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="spec-category">
+                            <h4>Procesador y Memoria</h4>
+                            <ul>
+                                <li><span>Chipset:</span> Snapdragon 8 Gen 2</li>
+                                <li><span>RAM:</span> 8GB LPDDR5</li>
+                                <li><span>Almacenamiento:</span> 128/256/512GB</li>
+                                <li><span>MicroSD:</span> Hasta 1TB</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="spec-category">
+                            <h4>Cámara</h4>
+                            <ul>
+                                <li><span>Principal:</span> 108MP f/1.8</li>
+                                <li><span>Ultra Wide:</span> 12MP f/2.2</li>
+                                <li><span>Telefoto:</span> 8MP f/2.4</li>
+                                <li><span>Frontal:</span> 32MP f/2.0</li>
+                                <li><span>Video:</span> 8K @ 30fps</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="spec-category">
+                            <h4>Batería y Carga</h4>
+                            <ul>
+                                <li><span>Capacidad:</span> 4500mAh</li>
+                                <li><span>Carga rápida:</span> 65W</li>
+                                <li><span>Carga inalámbrica:</span> 15W</li>
+                                <li><span>Carga inversa:</span> 5W</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="reviews">
+                    <div class="reviews-summary">
+                        <div class="rating-overview">
+                            <div class="overall-rating">
+                                <span class="rating-number">4.8</span>
+                                <div class="rating-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="total-reviews">Basado en 324 reseñas</span>
+                            </div>
+                            
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5★</span>
+                                    <div class="bar"><div class="fill" style="width: 78%"></div></div>
+                                    <span>253</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4★</span>
+                                    <div class="bar"><div class="fill" style="width: 15%"></div></div>
+                                    <span>49</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3★</span>
+                                    <div class="bar"><div class="fill" style="width: 4%"></div></div>
+                                    <span>13</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2★</span>
+                                    <div class="bar"><div class="fill" style="width: 2%"></div></div>
+                                    <span>6</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1★</span>
+                                    <div class="bar"><div class="fill" style="width: 1%"></div></div>
+                                    <span>3</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-outline write-review">
+                            <i class="fas fa-edit"></i>
+                            Escribir Reseña
+                        </button>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="avatar">MR</div>
+                                    <div>
+                                        <strong>María Rodríguez</strong>
+                                        <span class="review-date">Hace 2 días</span>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                <h4>Excelente calidad y rendimiento</h4>
+                                <p>Muy satisfecha con la compra. La cámara es impresionante, especialmente en condiciones de poca luz. La batería dura todo el día sin problemas y la pantalla se ve increíble. Altamente recomendado.</p>
+                                <div class="review-helpful">
+                                    <button class="helpful-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        Útil (12)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="avatar">CG</div>
+                                    <div>
+                                        <strong>Carlos García</strong>
+                                        <span class="review-date">Hace 1 semana</span>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                <h4>Superó mis expectativas</h4>
+                                <p>El diseño es elegante y se siente premium en las manos. El rendimiento es súper fluido, perfecto para gaming y multitasking. La carga rápida es una gran ventaja.</p>
+                                <div class="review-helpful">
+                                    <button class="helpful-btn">
+                                        <i class="fas fa-thumbs-up"></i>
+                                        Útil (8)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline load-more-reviews">
+                        Cargar más reseñas
+                    </button>
+                </div>
+
+                <div class="tab-panel" id="shipping">
+                    <div class="shipping-info-detailed">
+                        <div class="info-section">
+                            <h4><i class="fas fa-truck"></i> Información de Envío</h4>
+                            <ul>
+                                <li>Envío gratis en pedidos superiores a $50</li>
+                                <li>Entrega estándar: 3-5 días hábiles ($9.99)</li>
+                                <li>Entrega express: 1-2 días hábiles ($19.99)</li>
+                                <li>Entrega en el mismo día disponible en ciudades principales</li>
+                                <li>Seguimiento de pedido en tiempo real</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-section">
+                            <h4><i class="fas fa-undo"></i> Política de Devoluciones</h4>
+                            <ul>
+                                <li>30 días para devoluciones y cambios</li>
+                                <li>El producto debe estar en condiciones originales</li>
+                                <li>Devolución gratuita por defectos de fabricación</li>
+                                <li>Reembolso completo o cambio por otro producto</li>
+                                <li>Proceso de devolución simple y rápido</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-section">
+                            <h4><i class="fas fa-shield-alt"></i> Garantía</h4>
+                            <ul>
+                                <li>2 años de garantía del fabricante</li>
+                                <li>Cobertura contra defectos de fabricación</li>
+                                <li>Servicio técnico autorizado</li>
+                                <li>Soporte técnico 24/7</li>
+                                <li>Garantía extendida disponible</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Productos Relacionados</h2>
+                <p>También te pueden interesar estos productos</p>
+            </div>
+            
+            <div class="products-slider" id="related-products">
+                <!-- Los productos relacionados se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="recently-viewed">
+        <div class="container">
+            <div class="section-header">
+                <h2>Productos Vistos Recientemente</h2>
+            </div>
+            
+            <div class="products-slider" id="recently-viewed">
+                <!-- Los productos vistos recientemente se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (igual que las otras páginas) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EliteShop</h3>
+                    <p>Tu tienda online de confianza con los mejores productos y servicio excepcional.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Electrónicos</a></li>
+                        <li><a href="#">Moda</a></li>
+                        <li><a href="#">Hogar</a></li>
+                        <li><a href="#">Deportes</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Métodos de Pago</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Trabaja con Nosotros</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteShop. Todos los derechos reservados.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se mostrarán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <a href="#" class="btn btn-primary btn-block">Proceder al Pago</a>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div class="image-zoom-modal" id="image-zoom-modal">
+        <div class="zoom-overlay" onclick="closeImageZoom()"></div>
+        <div class="zoom-content">
+            <button class="zoom-close" onclick="closeImageZoom()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="zoom-image" src="" alt="">
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="share-modal">
+        <div class="modal-overlay" onclick="closeShareModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Compartir Producto</h3>
+                <button class="modal-close" onclick="closeShareModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="share-options">
+                <a href="#" class="share-option facebook">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="share-option twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="share-option whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#" class="share-option email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <button class="share-option copy-link">
+                    <i class="fas fa-link"></i>
+                    <span>Copiar enlace</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+</html>

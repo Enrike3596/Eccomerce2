@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - EliteShop</title>
+    <meta name="description" content="Explora nuestro catálogo completo de productos premium con filtros avanzados">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+    <!-- Header (mismo que index.html) -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="top-left">
+                    <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                    <span><i class="fas fa-envelope"></i> info@eliteshop.com</span>
+                </div>
+                <div class="top-right">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <span class="language-selector">
+                        <i class="fas fa-globe"></i> ES
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <h1><a href="../index.html"><i class="fas fa-gem"></i> EliteShop</a></h1>
+                </div>
+                
+                <nav class="navigation">
+                    <ul class="nav-menu">
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="active">Productos <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" data-category="electronics">Electrónicos</a></li>
+                                <li><a href="#" data-category="fashion">Ropa & Moda</a></li>
+                                <li><a href="#" data-category="home">Hogar & Jardín</a></li>
+                                <li><a href="#" data-category="sports">Deportes</a></li>
+                                <li><a href="#" data-category="books">Libros</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Marcas</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar productos..." id="main-search">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <a href="#" class="wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="badge">3</span>
+                        </a>
+                        <a href="#" class="cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-count">0</span>
+                        </a>
+                        <a href="#" class="user-account">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav>
+                <a href="../index.html">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <span id="current-category">Productos</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Catalog Page -->
+    <section class="catalog-page">
+        <div class="container">
+            <div class="catalog-layout">
+                <!-- Sidebar con filtros -->
+                <aside class="catalog-sidebar">
+                    <div class="filters-header">
+                        <h3>Filtros</h3>
+                        <button class="clear-filters">Limpiar Todo</button>
+                    </div>
+                    
+                    <!-- Filtro por categoría -->
+                    <div class="filter-section">
+                        <h4>Categorías</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="all" checked>
+                                <span>Todas las categorías</span>
+                                <span class="count" id="count-all">0</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="electronics">
+                                <span>Electrónicos</span>
+                                <span class="count" id="count-electronics">0</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="fashion">
+                                <span>Moda</span>
+                                <span class="count" id="count-fashion">0</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="home">
+                                <span>Hogar</span>
+                                <span class="count" id="count-home">0</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="sports">
+                                <span>Deportes</span>
+                                <span class="count" id="count-sports">0</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="books">
+                                <span>Libros</span>
+                                <span class="count" id="count-books">0</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filtro por precio -->
+                    <div class="filter-section">
+                        <h4>Rango de Precio</h4>
+                        <div class="price-range">
+                            <input type="range" id="price-min" min="0" max="2000" value="0" class="price-slider">
+                            <input type="range" id="price-max" min="0" max="2000" value="2000" class="price-slider">
+                            <div class="price-display">
+                                <span>$<span id="min-price">0</span></span>
+                                <span>$<span id="max-price">2000</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtro por marca -->
+                    <div class="filter-section">
+                        <h4>Marcas</h4>
+                        <div class="filter-options" id="brand-filters">
+                            <!-- Se llenarán dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Filtro por rating -->
+                    <div class="filter-section">
+                        <h4>Valoración</h4>
+                        <div class="rating-filters">
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="0" checked>
+                                <span>Todas</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4">
+                                <span>★★★★☆ y más</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4.5">
+                                <span>★★★★★ y más</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filtros adicionales -->
+                    <div class="filter-section">
+                        <h4>Características</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="features" value="new">
+                                <span>Nuevos</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="features" value="bestseller">
+                                <span>Más vendidos</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="features" value="sale">
+                                <span>En oferta</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="features" value="free-shipping">
+                                <span>Envío gratis</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Contenido principal -->
+                <main class="catalog-main">
+                    <!-- Toolbar -->
+                    <div class="catalog-toolbar">
+                        <div class="toolbar-left">
+                            <span class="results-count">Mostrando <span id="showing-count">0</span> de <span id="total-count">0</span> productos</span>
+                            <button class="mobile-filters-toggle">
+                                <i class="fas fa-filter"></i> Filtros
+                            </button>
+                        </div>
+                        
+                        <div class="toolbar-right">
+                            <div class="view-options">
+                                <button class="view-btn active" data-view="grid">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="view-btn" data-view="list">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="sort-dropdown">
+                                <select id="sort-select">
+                                    <option value="featured">Destacados</option>
+                                    <option value="newest">Más nuevos</option>
+                                    <option value="price-low">Precio: Menor a Mayor</option>
+                                    <option value="price-high">Precio: Mayor a Menor</option>
+                                    <option value="rating">Mejor valorados</option>
+                                    <option value="name">Nombre A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Productos -->
+                    <div class="products-container">
+                        <div id="products-grid" class="products-grid">
+                            <!-- Los productos se cargarán aquí dinámicamente -->
+                        </div>
+                        
+                        <!-- Loading indicator -->
+                        <div class="loading-indicator" id="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Cargando productos...</span>
+                        </div>
+                    </div>
+
+                    <!-- Paginación -->
+                    <div class="pagination-container">
+                        <nav class="pagination" id="pagination">
+                            <!-- La paginación se generará dinámicamente -->
+                        </nav>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (mismo que index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EliteShop</h3>
+                    <p>Tu tienda online de confianza con los mejores productos y servicio excepcional.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Electrónicos</a></li>
+                        <li><a href="#">Moda</a></li>
+                        <li><a href="#">Hogar</a></li>
+                        <li><a href="#">Deportes</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Métodos de Pago</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Trabaja con Nosotros</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteShop. Todos los derechos reservados.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se mostrarán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <a href="#" class="btn btn-primary btn-block">Proceder al Pago</a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/catalog.js"></script>
+</body>
+</html>

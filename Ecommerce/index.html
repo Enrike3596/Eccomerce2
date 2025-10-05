@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteShop - Tienda Online Premium</title>
+    <meta name="description" content="Descubre los mejores productos con diseño premium y calidad excepcional en EliteShop">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="top-left">
+                    <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                    <span><i class="fas fa-envelope"></i> info@eliteshop.com</span>
+                </div>
+                <div class="top-right">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <span class="language-selector">
+                        <i class="fas fa-globe"></i> ES
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <h1><i class="fas fa-gem"></i> EliteShop</h1>
+                </div>
+                
+                <nav class="navigation">
+                    <ul class="nav-menu">
+                        <li><a href="#" class="active">Inicio</a></li>
+                        <li class="dropdown">
+                            <a href="#">Productos <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Electrónicos</a></li>
+                                <li><a href="#">Ropa & Moda</a></li>
+                                <li><a href="#">Hogar & Jardín</a></li>
+                                <li><a href="#">Deportes</a></li>
+                                <li><a href="#">Libros</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Marcas</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar productos...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <a href="#" class="wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="badge">3</span>
+                        </a>
+                        <a href="#" class="cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge" id="cart-count">0</span>
+                        </a>
+                        <a href="#" class="user-account">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide active">
+                <div class="slide-content">
+                    <div class="container">
+                        <div class="hero-text">
+                            <h2>Colección Premium 2024</h2>
+                            <p>Descubre los productos más exclusivos con diseños únicos y calidad excepcional</p>
+                            <a href="#" class="btn btn-primary">Explorar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-bg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+            </div>
+            
+            <div class="slide">
+                <div class="slide-content">
+                    <div class="container">
+                        <div class="hero-text">
+                            <h2>Ofertas Especiales</h2>
+                            <p>Hasta 70% de descuento en productos seleccionados. ¡Por tiempo limitado!</p>
+                            <a href="#" class="btn btn-primary">Ver Ofertas</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-bg" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></div>
+            </div>
+            
+            <div class="slide">
+                <div class="slide-content">
+                    <div class="container">
+                        <div class="hero-text">
+                            <h2>Envío Gratis</h2>
+                            <p>En compras superiores a $50. Entrega rápida y segura a todo el país</p>
+                            <a href="#" class="btn btn-primary">Comprar Ahora</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-bg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+            <button class="prev-slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <!-- Slider Indicators -->
+        <div class="slider-indicators">
+            <span class="indicator active" data-slide="0"></span>
+            <span class="indicator" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Envío Rápido</h3>
+                    <p>Entrega en 24-48 horas</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Compra Segura</h3>
+                    <p>Pagos 100% seguros</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Devolución Fácil</h3>
+                    <p>30 días para devolver</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Soporte 24/7</h3>
+                    <p>Ayuda cuando lo necesites</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explora por Categorías</h2>
+                <p>Encuentra exactamente lo que buscas</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Electrónicos</h3>
+                    <p>Los últimos gadgets y tecnología</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Moda</h3>
+                    <p>Ropa y accesorios de tendencia</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Hogar</h3>
+                    <p>Decoración y muebles</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming</h3>
+                    <p>Videojuegos y accesorios</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Deportes</h3>
+                    <p>Equipamiento deportivo</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-image">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Libros</h3>
+                    <p>Literatura y educación</p>
+                    <a href="#" class="btn btn-outline">Ver Productos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Productos Destacados</h2>
+                <p>Los más vendidos y mejor valorados</p>
+            </div>
+            
+            <div class="products-grid" id="featured-products">
+                <!-- Los productos se cargarán dinámicamente con JavaScript -->
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="btn btn-primary">Ver Todos los Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers">
+        <div class="container">
+            <div class="offers-grid">
+                <div class="offer-banner">
+                    <div class="offer-content">
+                        <h3>Oferta Flash</h3>
+                        <h2>50% OFF</h2>
+                        <p>En productos seleccionados</p>
+                        <div class="countdown" id="countdown">
+                            <div class="time-unit">
+                                <span class="number" id="hours">12</span>
+                                <span class="label">Horas</span>
+                            </div>
+                            <div class="time-unit">
+                                <span class="number" id="minutes">30</span>
+                                <span class="label">Minutos</span>
+                            </div>
+                            <div class="time-unit">
+                                <span class="number" id="seconds">45</span>
+                                <span class="label">Segundos</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-white">Comprar Ahora</a>
+                    </div>
+                </div>
+                
+                <div class="offer-banner">
+                    <div class="offer-content">
+                        <h3>Envío Gratis</h3>
+                        <h2>En compras +$50</h2>
+                        <p>Válido en todo el sitio</p>
+                        <a href="#" class="btn btn-white">Aprovechar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Mantente al día</h2>
+                    <p>Suscríbete y recibe ofertas exclusivas y novedades</p>
+                </div>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Tu email aquí..." required>
+                    <button type="submit" class="btn btn-primary">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EliteShop</h3>
+                    <p>Tu tienda online de confianza con los mejores productos y servicio excepcional.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Electrónicos</a></li>
+                        <li><a href="#">Moda</a></li>
+                        <li><a href="#">Hogar</a></li>
+                        <li><a href="#">Deportes</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Métodos de Pago</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Trabaja con Nosotros</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EliteShop. Todos los derechos reservados.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se mostrarán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <a href="#" class="btn btn-primary btn-block">Proceder al Pago</a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
